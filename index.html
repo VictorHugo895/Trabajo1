@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento Pacientes Veterinaria</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.css">
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <header class="text-center mb-5">
+            <h1 class="display-4">Seguimiento Pacientes <span class="text-primary">Veterinaria</span></h1>
+            <div class="d-flex justify-content-end">
+                <button id="toggleTheme" class="btn btn-sm btn-outline-secondary">
+                    <i class="bi bi-moon-stars"></i> Modo Oscuro
+                </button>
+            </div>
+        </header>
+
+        <div class="row">
+            <!-- Formulario -->
+            <div class="col-md-5">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title">Seguimiento Pacientes</h2>
+                        <p>Añade Pacientes y <span class="text-primary">Adminístralos</span></p>
+                        <form id="formulario-paciente">
+                            <div class="mb-3">
+                                <label for="mascota" class="form-label">NOMBRE MASCOTA</label>
+                                <input type="text" class="form-control" id="mascota" placeholder="Nombre de la Mascota">
+                            </div>
+                            <div class="mb-3">
+                                <label for="propietario" class="form-label">NOMBRE PROPIETARIO</label>
+                                <input type="text" class="form-control" id="propietario" placeholder="Nombre del Propietario">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">EMAIL</label>
+                                <input type="email" class="form-control" id="email" placeholder="Email Contacto Propietario">
+                            </div>
+                            <div class="mb-3">
+                                <label for="alta" class="form-label">ALTA</label>
+                                <input type="date" class="form-control" id="alta">
+                            </div>
+                            <div class="mb-3">
+                                <label for="sintomas" class="form-label">SÍNTOMAS</label>
+                                <textarea class="form-control" id="sintomas" rows="3" placeholder="Describe los síntomas"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tipo" class="form-label">TIPO DE ANIMAL</label>
+                                <select class="form-select" id="tipo">
+                                    <option value="" selected disabled>Seleccione tipo</option>
+                                    <option value="perro">Perro</option>
+                                    <option value="gato">Gato</option>
+                                    <option value="ave">Ave</option>
+                                    <option value="reptil">Reptil</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Agregar Paciente</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista de Pacientes -->
+            <div class="col-md-7">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title" id="titulo-pacientes">No hay pacientes</h2>
+                        <p id="texto-instruccion">Comienza agregando pacientes <span class="text-primary">y aparecerán en este lugar</span></p>
+                        
+                        <div id="pacientes-container">
+                            <!-- Aquí se mostrarán los pacientes -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estadísticas -->
+                <div class="card shadow-sm mt-4">
+                    <div class="card-body">
+                        <h3 class="card-title">Estadísticas</h3>
+                        <div class="row">
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="border rounded p-2">
+                                    <h4 id="total-pacientes">0</h4>
+                                    <p class="mb-0">Total</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="border rounded p-2">
+                                    <h4 id="total-perros">0</h4>
+                                    <p class="mb-0">Perros</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="border rounded p-2">
+                                    <h4 id="total-gatos">0</h4>
+                                    <p class="mb-0">Gatos</p>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="border rounded p-2">
+                                    <h4 id="total-otros">0</h4>
+                                    <p class="mb-0">Otros</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.all.min.js"></script>
+    <!-- JS personalizado -->
+    <script src="js/app.js" type="module"></script>
+    <script>
+        // Asegurar que los módulos se carguen correctamente
+        window.addEventListener('error', function(e) {
+            if (e.filename && e.filename.includes('.js')) {
+                console.error('Error en módulo JS:', e.message);
+                alert('Error al cargar los módulos JavaScript. Por favor verifica la consola.');
+            }
+        });
+    </script>
+</body>
+</html>
